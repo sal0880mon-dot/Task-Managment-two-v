@@ -1,4 +1,4 @@
-@import "tailwindcss";
+/* @import "tailwindcss";
 
 body {
   background: #fff;
@@ -19,6 +19,102 @@ body {
   .panel { @apply fixed inset-y-0 right-0 flex w-full max-w-md flex-col gap-4 overflow-y-auto border-l border-black bg-white p-6 shadow-2xl; animation: show .25s; }
   .box { @apply w-full max-w-sm rounded-2xl border border-black bg-white p-8 text-center; box-shadow: 8px 8px 0 #000; animation: show .3s; }
   .avatar { @apply flex size-12 cursor-pointer items-center justify-center rounded-full bg-black text-lg font-bold uppercase text-white transition hover:scale-110; }
+}
+
+.box form {
+  flex-direction: column;
+}
+
+section h2 {
+  border-top: 3px solid #000;
+}
+
+@keyframes show {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+ */
+
+
+
+
+
+
+
+@import "tailwindcss";
+
+body {
+  background: #fff;
+  color: #000;
+  font-family: system-ui, sans-serif;
+}
+
+@layer components {
+  .page {
+    @apply mx-auto max-w-3xl;
+    animation: show .25s;
+  }
+
+  .title {
+    @apply mb-2 border-b-2 border-black pb-2 text-3xl font-bold;
+  }
+
+  .input {
+    @apply rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm transition focus:border-orange-500;
+  }
+
+  .btn {
+    @apply cursor-pointer rounded-lg bg-black px-4 py-2 text-sm text-white transition hover:bg-neutral-700 active:scale-95 active:bg-orange-500;
+  }
+
+  .link {
+    @apply cursor-pointer underline transition hover:text-orange-500 active:text-orange-700;
+  }
+
+  .nav {
+    @apply rounded-lg px-3 py-2 text-sm transition hover:translate-x-1 hover:bg-neutral-100 active:scale-95;
+  }
+
+  .row {
+    @apply mt-2 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-neutral-200 bg-white px-4 py-3 transition hover:border-black;
+  }
+
+  .card {
+    @apply rounded-xl border border-t-4 border-neutral-200 border-t-black bg-white p-4 transition hover:-translate-y-1 hover:shadow-md;
+  }
+
+  .empty {
+    @apply rounded-xl border border-dashed border-neutral-400 bg-white p-6 text-center;
+  }
+
+  .panel {
+    @apply fixed inset-y-0 right-0 flex w-full max-w-md flex-col gap-4 overflow-y-auto border-l border-black bg-white p-6 shadow-2xl;
+    animation: show .25s;
+  }
+
+  .box {
+    @apply w-full max-w-sm rounded-2xl border border-black bg-white p-8 text-center;
+    box-shadow: 8px 8px 0 #000;
+    animation: show .3s;
+  }
+
+  .avatar {
+    @apply flex size-12 cursor-pointer items-center justify-center rounded-full bg-black text-lg font-bold uppercase text-white transition hover:scale-110 active:scale-95;
+  }
+}
+
+.card:nth-child(3n+1) {
+  border-top-color: #000;
+}
+
+.card:nth-child(3n+2) {
+  border-top-color: #f97316;
+}
+
+.card:nth-child(3n) {
+  border-top-color: #10b981;
 }
 
 .box form {

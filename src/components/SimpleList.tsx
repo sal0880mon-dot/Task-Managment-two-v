@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { api, errorText, useData } from '@/api'
 import { useStore } from '@/store'
 import Form from './Form'
+import ListIssues from './ListIssues'
 import Loading from './Loading'
 import Modal from './Modal'
 
@@ -11,6 +12,7 @@ const SimpleList = ({ name, title, color }: any) => {
   const { workspace, project } = useStore()
   const url = '/workspaces/' + workspace + '/projects/' + project + '/' + name
   const { data, error, reload } = useData(url)
+  const [open, setOpen] = useState<any>(null)
   const [isNew, setIsNew] = useState(false)
   const [edit, setEdit] = useState<any>(null)
 
@@ -65,6 +67,14 @@ const SimpleList = ({ name, title, color }: any) => {
             <span className="flex gap-3 text-sm">
               <button
                 onClick={() => {
+                  setOpen(item)
+                }}
+                className="link"
+              >
+                Work items
+              </button>
+              <button
+                onClick={() => {
                   setEdit(item)
                 }}
                 className="link"
@@ -83,6 +93,17 @@ const SimpleList = ({ name, title, color }: any) => {
           </div>
         )
       })}
+
+      {open && (
+        <Modal
+          title={open.name}
+          onClose={() => {
+            setOpen(null)
+          }}
+        >
+          <ListIssues key={open.id} base={'/workspaces/' + workspace + '/projects/' + project} name={name} item={open} />
+        </Modal>
+      )}
 
       {isNew && (
         <Modal title="Create" onClose={close}>

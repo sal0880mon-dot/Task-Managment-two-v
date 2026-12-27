@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { api, errorText, useData } from '@/api'
 import Form from '@/components/Form'
+import IssueLabels from '@/components/IssueLabels'
 import IssuePanel from '@/components/IssuePanel'
 import Loading from '@/components/Loading'
 import Modal from '@/components/Modal'
@@ -16,6 +17,7 @@ const Page = () => {
   const [isNew, setIsNew] = useState(false)
   const states = useData(url + '/states')
   const issues = useData(url + '/issues?limit=100')
+  const labels = useData(url + '/labels')
 
   const update = async (id: any, values: any) => {
     try {
@@ -125,75 +127,74 @@ const Page = () => {
       </div>
 
       <div className={columnsStyle}>
-        {
-          states.data.map((state: any) => {
-            const items = foundIssues.filter((issue: any) => {
-              return issue.state_id === state.id
-            })
-
-            return (
-              <section
-                key={state.id}
-                onDragOver={(event) => {
-                  event.preventDefault()
-                }}
-                onDrop={(event) => {
-                  update(event.dataTransfer.getData('id'), { state_id: state.id })
-                }}
-                className={columnStyle}
-              >
-                <h2 className="rounded-md bg-neutral-100 px-3 py-2 text-sm font-medium">
-                  {state.name} ({items.length})
-                </h2>
-                {items.map((issue: any) => {
-                  return (
-                    <div
-                      key={issue.id}
-                      draggable
-                      onDragStart={(event) => {
-                        event.dataTransfer.setData('id', issue.id)
-                      }}
-                      className={cardStyle}
-                    >
-                      <button
-                        onClick={() => {
-                          setSelected(issue)
-                        }}
-                        className="cursor-pointer text-left text-sm font-medium"
-                      >
-                        #{issue.sequence_id} {issue.title}
-                      </button>
-                      <div className="flex gap-2">
-                        <select
-                          value={issue.state_id}
-                          onChange={(event) => {
-                            update(issue.id, { state_id: event.target.value })
-                          }}
-                          className={stateStyle}
-                        >
-                          {stateOptions.map((option: any) => {
-                            return <option key={option.value} value={option.value}>{option.text}</option>
-                          })}
-                        </select>
-                        <select
-                          value={issue.priority}
-                          onChange={(event) => {
-                            update(issue.id, { priority: event.target.value })
-                          }}
-                          className={priorityStyle}
-                        >
-                          {priorityOptions.map((option) => {
-                            return <option key={option.value} value={option.value}>{option.text}</option>
-                          })}
-                        </select>
-                      </div>
-                    </div>
-                  )
-                })}
-              </section>
-            )
+        {states.data.map((state: any) => {
+          const items = foundIssues.filter((issue: any) => {
+            return issue.state_id === state.id
           })
-        }
+
+          return (
+            <section
+              key={state.id}
+              onDragOver={(event) => {
+                event.preventDefault()
+              }}
+              onDrop={(event) => {
+                update(event.dataTransfer.getData('id'), { state_id: state.id })
+              }}
+              className={columnStyle}
+            >
+              <h2 className="rounded-md bg-neutral-100 px-3 py-2 text-sm font-medium">
+                {state.name} ({items.length})
+              </h2>
+              {items.map((issue: any) => {
+                return (
+                  <div
+                    key={issue.id}
+                    draggable
+                    onDragStart={(event) => {
+                      event.dataTransfer.setData('id', issue.id)
+                    }}
+                    className={cardStyle}
+                  >
+                    <button
+                      onClick={() => {
+                        setSelected(issue)
+                      }}
+                      className="cursor-pointer text-left text-sm font-medium"
+                    >
+                      #{issue.sequence_id} {issue.title}
+                    </button>
+                    <IssueLabels issue={issue} labels={labels.data} />
+                    <div className="flex gap-2">
+                      <select
+                        value={issue.state_id}
+                        onChange={(event) => {
+                          update(issue.id, { state_id: event.target.value })
+                        }}
+                        className={stateStyle}
+                      >
+                        {stateOptions.map((option: any) => {
+                          return <option key={option.value} value={option.value}>{option.text}</option>
+                        })}
+                      </select>
+                      <select
+                        value={issue.priority}
+                        onChange={(event) => {
+                          update(issue.id, { priority: event.target.value })
+                        }}
+                        className={priorityStyle}
+                      >
+                        {priorityOptions.map((option) => {
+                          return <option key={option.value} value={option.value}>{option.text}</option>
+                        })}
+                      </select>
+                    </div>
+                  </div>
+                )
+              })}
+            </section>
+          )
+        })}
       </div>
 
       {isNew && (
@@ -225,6 +226,8 @@ const Page = () => {
             setSelected(null)
           }}
           onChange={done}
+          onReload={issues.reload}
+          onOpen={setSelected}
         />
       )}
     </div>

@@ -10,7 +10,7 @@ import { useStore } from '@/store'
 
 const Page = () => {
   const { data, error, reload } = useData('/workspaces')
-  const { setWorkspace } = useStore()
+  const { setWorkspace, name } = useStore()
   const [code, setCode] = useState('')
   const [isNew, setIsNew] = useState(false)
   const [edit, setEdit] = useState<any>(null)
@@ -43,7 +43,9 @@ const Page = () => {
 
   return (
     <div className="page">
-      <h1 className="title">Workspaces</h1>
+      <h1 className="text-3xl font-bold">Welcome, {name}!</h1>
+      <p className="mb-6 text-neutral-500">Choose a workspace or create a new one</p>
+      <h2 className="title">Your workspaces</h2>
       <div className="my-4 flex flex-wrap justify-between gap-2">
         <button
           onClick={() => {

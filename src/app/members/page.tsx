@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { api, errorText, useData } from '@/api'
 import Form from '@/components/Form'
 import Loading from '@/components/Loading'
@@ -14,6 +14,18 @@ const Page = () => {
   const { data, error, reload } = useData(url)
   const [code, setCode] = useState('')
   const [isNew, setIsNew] = useState(false)
+  const [works, setWorks] = useState<any>({})
+
+  useEffect(() => {
+    setWorks(JSON.parse(localStorage.getItem('works-' + workspace) || '{}'))
+  }, [workspace])
+
+  const changeWork = (id: any, field: any, value: any) => {
+    const newWorks = { ...works }
+    newWorks[id] = { ...newWorks[id], [field]: value }
+    setWorks(newWorks)
+    localStorage.setItem('works-' + workspace, JSON.stringify(newWorks))
+  }
 
   const roleOptions = [
     { value: 'admin', text: 'admin' },
@@ -91,6 +103,26 @@ const Page = () => {
               </div>
               <p className="font-medium">{member.user.display_name}</p>
               <p className="text-sm text-neutral-500">{member.user.email}</p>
+
+              <input
+                value={works[member.user_id]?.job || ''}
+                onChange={(event) => {
+                  changeWork(member.user_id, 'job', event.target.value)
+                }}
+                placeholder="Job title"
+                className="input text-center"
+              />
+              <select
+                value={works[member.user_id]?.status || 'Active'}
+                onChange={(event) => {
+                  changeWork(member.user_id, 'status', event.target.value)
+                }}
+                className="input"
+              >
+                <option>Active</option>
+                <option>Busy</option>
+                <option>Vacation</option>
+              </select>
 
               {member.role === 'owner' && (
                 <span className="rounded-full bg-black px-4 py-1 text-xs text-white">owner</span>
